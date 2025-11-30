@@ -1,0 +1,28 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Visitor {
+  id             String   @id @default(cuid())
+  firstName      String
+  lastName       String
+  nationalId     String?  @unique
+  phone          String
+  email          String?
+  company        String?
+  companyType    String?
+  jobTitle       String?
+  province       String?
+  city           String?
+  visitPurpose   String?
+  referralSource String?
+  description    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
